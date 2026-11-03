@@ -3,18 +3,18 @@
     "name": "FinFlow",
     "slug": "finflow-mobile",
     "scheme": "finflow",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/finflow-icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "icon": "./assets/finflow-ios-icon.png",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "bundleIdentifier": "io.sysora.finflow"
     },
     "android": {
-      "versionCode": 5,
+      "versionCode": 6,
       "package": "io.sysora.finflow",
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
