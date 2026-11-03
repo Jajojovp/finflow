@@ -25,12 +25,14 @@ export const colors = {
   black: "#202b3d",
 };
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
-export const radius = { sm: 10, md: 16, lg: 24, pill: 999 };
+// OpenDesign Apple: continuous containers, quiet surfaces and capsule actions.
+// Color roles above retain the existing FinFlow palette.
+export const radius = { sm: 12, md: 20, lg: 24, pill: 999 };
 export const type = {
-  caption: 12,
+  caption: 13,
   small: 14,
-  body: 16,
-  title: 22,
-  display: 34,
+  body: 17,
+  title: 24,
+  display: 36,
 };
-export const shadow = "0 3px 18px rgba(40, 64, 94, 0.04)";
+export const shadow = "0 4px 24px rgba(40, 64, 94, 0.025)";

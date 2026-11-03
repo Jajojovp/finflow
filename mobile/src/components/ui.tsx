@@ -1,9 +1,11 @@
 import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
+  Pressable,
   ScrollView,
   Text,
   View,
+  useWindowDimensions,
   type KeyboardTypeOptions,
 } from "react-native";
 import {
@@ -42,15 +44,16 @@ export function Copy({
     </Text>
   );
 }
-export function Title({ children }: { children: React.ReactNode }) {
+export function Title({ children, large = false }: { children: React.ReactNode; large?: boolean }) {
   return (
     <Text
+      accessibilityRole="header"
       style={{
-        fontSize: type.title,
+        fontSize: large ? type.display : type.title,
         fontWeight: "600",
         letterSpacing: -0.6,
         color: colors.ink,
-        lineHeight: 29,
+        lineHeight: large ? 41 : 31,
       }}
     >
       {children}
@@ -72,7 +75,7 @@ export function Card({
         borderCurve: "continuous",
         padding: spacing.xl,
         gap: spacing.md,
-        borderWidth: 1,
+        borderWidth: tint ? 0 : 1,
         borderColor: colors.line,
         boxShadow: shadow,
       }}
@@ -106,8 +109,9 @@ export function Button({
         variant={secondary ? "outlined" : "filled"}
         style={{
           width: "100%",
+          height: 52,
           paddingVertical: spacing.md,
-          borderRadius: radius.md,
+          borderRadius: radius.pill,
         }}
       />
     </Host>
@@ -243,6 +247,7 @@ export function Metric({
         backgroundColor: colors.surface,
         padding: spacing.lg,
         borderRadius: radius.md,
+        borderCurve: "continuous",
         borderWidth: 1,
         borderColor: colors.line,
         gap: spacing.sm,
@@ -320,14 +325,15 @@ export function Row({
 }
 export function Frame({ children }: { children?: React.ReactNode }) {
   const { ready, error, retry } = useFinflow();
+  const { width } = useWindowDimensions();
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
       automaticallyAdjustKeyboardInsets
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{
-        padding: spacing.xl,
-        paddingBottom: spacing.xxl * 2,
+        padding: width < 430 ? 20 : spacing.xxl,
+        paddingBottom: spacing.xxl * 3,
         gap: spacing.xl,
         width: "100%",
         maxWidth: 720,
@@ -363,10 +369,22 @@ export function ContextLine() {
   const periods = availablePeriods(dataset,state.period);
   return (
     <Card>
-      <Copy muted small>
-        {dataset.name} · {dataset.currency}
-      </Copy>
-      <Button title={`Moneda: ${dataset.currency} · Cambiar`} onPress={() => router.push("/settings")} secondary />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
+        <View style={{ flex: 1 }}><Copy muted small>{dataset.name}</Copy></View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Cambiar moneda del espacio: ${dataset.currency}`}
+          onPress={() => router.push("/settings")}
+          style={({ pressed }) => ({
+            minHeight: 44,
+            justifyContent: "center",
+            paddingHorizontal: spacing.lg,
+            borderRadius: radius.pill,
+            backgroundColor: colors.blueSoft,
+            opacity: pressed ? 0.7 : 1,
+          })}
+        ><Text style={{ fontSize: type.small, fontWeight: "600", color: colors.blue }}>{dataset.currency} ⌄</Text></Pressable>
+      </View>
       <Select
         label="Periodo"
         value={state.period}

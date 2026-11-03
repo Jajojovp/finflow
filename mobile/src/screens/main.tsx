@@ -47,14 +47,13 @@ export function Home() {
         <Copy muted small>
           {profileNames[state.profile].toUpperCase()}
         </Copy>
-        <Title>
+        <Title large>
           {state.profile === "personal"
             ? "Todo empieza por ti."
             : "Más claridad. Más futuro."}
         </Title>
         <Copy muted>Un pequeño paso para entender mejor tus números.</Copy>
       </View>
-      <ContextLine />
       <Card tint>
         <Copy muted>Disponible en caja</Copy>
         <Text
@@ -82,6 +81,18 @@ export function Home() {
           onPress={() => router.push("/settings")}
         />
       </Card>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
+        <View style={{ flex: 1, minWidth: 140 }}><Button
+          title="Añadir ingreso"
+          onPress={() => router.push({ pathname: "/transaction", params: { type: "ingreso" } })}
+        /></View>
+        <View style={{ flex: 1, minWidth: 140 }}><Button
+          title="Añadir gasto"
+          secondary
+          onPress={() => router.push({ pathname: "/transaction", params: { type: "gasto" } })}
+        /></View>
+      </View>
+      <ContextLine />
       <View style={{ flexDirection: "row", gap: spacing.md, flexWrap: "wrap" }}>
         <Metric label="Ingresos" value={money(cash.income)} />
         <Metric label="Gastos" value={money(cash.expense)} />
@@ -91,19 +102,11 @@ export function Home() {
           caption={state.profile === "personal" ? `Meta ${settings.savingsTarget}% · excluye capital` : "Flujo neto / ingresos de caja"}
         />
       </View>
-      <Button
-        title="Añadir ingreso"
-        onPress={() =>
-          router.push({ pathname: "/transaction", params: { type: "ingreso" } })
-        }
-      />
-      <Button
-        title="Añadir gasto"
-        secondary
-        onPress={() =>
-          router.push({ pathname: "/transaction", params: { type: "gasto" } })
-        }
-      />
+      <Card>
+        <Title>Lo que viene, a la vista.</Title>
+        <Copy muted>Revisa tus pagos pendientes, deudas y presupuestos desde un solo lugar.</Copy>
+        <Button title="Abrir planificación" secondary onPress={() => router.push("/planning")} />
+      </Card>
       <Card>
         <Copy muted small>
           UN OBJETIVO, MÁS CERCA

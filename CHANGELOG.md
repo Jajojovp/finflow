@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Web y app adoptan el sistema Apple de OpenDesign conservando la paleta FinFlow: tipografía de sistema, mejor lectura, controles en cápsula y jerarquía del disponible.
+- La web móvil agrupa la navegación en cinco destinos y mantiene análisis, aprendizaje, configuración y respaldos en Más.
+- Los movimientos se presentan como filas adaptadas a móvil con importe y acciones visibles, sin desplazar una tabla horizontalmente.
+- La app destaca el saldo, compacta el contexto de moneda y ofrece acceso directo a planificación.
+
+### Fixed
+
+- Saltar al contenido conserva la ruta actual y lleva el foco al contenido de la aplicación.
+- Se evita que el encabezado accesible de la tabla provoque desbordamiento de la página en pantallas estrechas.
+
 ## [2.4.0] - 2026-10-30
 
 ### Added

@@ -14,10 +14,16 @@ export default function TabLayout() {
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
           backgroundColor: colors.surface,
+          borderWidth: 1,
+          borderColor: colors.line,
           borderTopColor: colors.line,
-          height: 72,
+          borderRadius: 26,
+          marginHorizontal: 12,
+          marginBottom: 12,
+          height: 76,
+          paddingTop: 6,
         },
-        tabBarLabelStyle: { fontSize: type.caption, paddingBottom: 8 },
+        tabBarLabelStyle: { fontSize: 10, fontWeight: "500", paddingBottom: 8 },
         sceneStyle: { backgroundColor: colors.background },
       }}
     >

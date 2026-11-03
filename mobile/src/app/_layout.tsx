@@ -29,6 +29,7 @@ function Navigator() {
           headerTitleStyle: { color: colors.ink },
           contentStyle: { backgroundColor: colors.background },
           headerBackButtonDisplayMode: "minimal",
+          headerShadowVisible: false,
         }}
       >
         <Stack.Screen name="(tabs)" options={{ title }} />
