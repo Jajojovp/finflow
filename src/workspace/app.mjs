@@ -23,6 +23,7 @@ const totals=rows=>cashPosition(rows);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
+  more:'M5 12h.01M12 12h.01M19 12h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
   person:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
   building:'M4 21V4h12v17M2 21h20M16 10h4v11M8 8h4M8 12h4M8 16h4',
   briefcase:'M8 6V3h8v3M3 6h18v14H3ZM3 11l9 4 9-4M10 13h4',
@@ -110,9 +111,13 @@ const monthName = value=>new Intl.DateTimeFormat('es-ES',{month:'long',year:'num
 const shortMonth = value=>new Intl.DateTimeFormat('es-ES',{month:'short',timeZone:'UTC'}).format(new Date(value+'-01T00:00:00Z')).replace('.','');
 const animate=(targets,options)=>{if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)return gsap.fromTo(targets,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.45,stagger:.045,ease:'power3.out',...options});};
 function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.to('#toast',{opacity:1,y:0,duration:.2});else{$('#toast').style.opacity=1;$('#toast').style.transform='translate(-50%,0)';}toastTimer=setTimeout(()=>{$('#toast').style.opacity=0;},3500);}
-function modal(html){$('#dialog-content').innerHTML=html;hydrateIcons();if(!$('#detail-dialog').open)$('#detail-dialog').showModal();animate('#detail-dialog',{scale:1});}
+function modal(html){$('#dialog-content').innerHTML=html;const title=$('#dialog-content h2');if(title){title.id='detail-title';$('#detail-dialog').setAttribute('aria-labelledby','detail-title');}else $('#detail-dialog').removeAttribute('aria-labelledby');hydrateIcons();if(!$('#detail-dialog').open)$('#detail-dialog').showModal();animate('#detail-dialog',{scale:1});}
 function showProfiles(){$('#onboarding').showModal();animate('#onboarding');}
 const navs=[['overview','Resumen','home'],['transactions','Movimientos','rows'],['planning','Planificar','target'],['results','Resultados','building'],['leaks','Fugas','down'],['goals','Objetivos','target'],['opportunities','Oportunidades','spark'],['learn','Aprender','book']];
+const primaryViews = new Set(['overview', 'transactions', 'planning', 'goals']);
+function moreNavigation(){
+  modal(`<span class="overline">TU ESPACIO</span><h2>Todo lo que puedes hacer.</h2><p>Análisis, aprendizaje y herramientas para tus datos.</p><div class="more-menu">${activeNavs().filter(([view])=>!primaryViews.has(view)).map(([view,label,ico])=>`<button class="more-item" data-view="${view}">${icon(ico)}<span>${label}</span><span aria-hidden="true">›</span></button>`).join('')}</div><div class="more-menu"><button class="more-item" data-action="settings">${icon('wallet')}<span>Configurar mi espacio</span><span aria-hidden="true">›</span></button><button class="more-item" data-action="data-tools">${icon('rows')}<span>Mis datos y respaldos</span><span aria-hidden="true">›</span></button><button class="more-item" data-action="switch-profile">${icon('person')}<span>Cambiar perfil</span><span aria-hidden="true">›</span></button><button class="more-item" data-account>${icon('person')}<span>Mi cuenta</span><span aria-hidden="true">›</span></button><a class="more-item" href="/descargar/">${icon('arrow')}<span>App y descargas</span><span aria-hidden="true">›</span></a><button class="more-item" data-action="website">${icon('home')}<span>Volver a la web</span><span aria-hidden="true">›</span></button></div>`);
+}
 function route(profile,view='overview'){const next=`#app/${profile}/${view}`;if(location.hash===next)renderRoute();else location.hash=next;}
 function refreshPreviewCurrency(){const select=$('#preview-currency');if(!select)return;select.innerHTML=currencyOptions.map(c=>`<option value="${c.code}" ${c.code===state.previewCurrency?'selected':''}>${c.code}</option>`).join('');$$('[data-preview-money]').forEach(el=>el.textContent=formatMoney(Number(el.dataset.previewMoney),state.previewCurrency));$('#preview-goal-money').textContent=formatMoney(3600,state.previewCurrency)+' de '+formatMoney(5000,state.previewCurrency);}
 function renderRoute(){
@@ -123,7 +128,7 @@ function renderRoute(){
   if(changed){state.month=dataset().lastMonth||'2026-10';state.filter='Todas';}
   $('#landing').hidden=true;$('#workspace').hidden=false;$('.skip').href='#app-content';$('#onboarding').close();
   const c=config[state.profile];$('#profile-name').textContent=PROFILE_NAMES[state.profile];$('#workspace-name').textContent=c.name;$('#profile-avatar').innerHTML=icon(c.icon);
-  $('#app-nav').innerHTML=activeNavs().map(([view,label,ico])=>`<button class="nav-button ${view===state.view?'active':''}" data-view="${view}" aria-label="${label}" ${view===state.view?'aria-current="page"':''}><span>${icon(ico)}</span><span>${label}</span>${view==='learn'?'<span class="new-tag">A tu ritmo</span>':''}</button>`).join('');
+  $('#app-nav').innerHTML=activeNavs().map(([view,label,ico])=>`<button class="nav-button ${primaryViews.has(view)?'nav-primary':'nav-secondary'} ${view===state.view?'active':''}" data-view="${view}" aria-label="${label}" title="${label}" ${view===state.view?'aria-current="page"':''}><span>${icon(ico)}</span><span>${label}</span>${view==='learn'?'<span class="new-tag">A tu ritmo</span>':''}</button>`).join('')+`<button class="nav-button mobile-more ${!primaryViews.has(state.view)?'active':''}" data-action="navigation" aria-label="Más herramientas" aria-haspopup="dialog"><span>${icon('more')}</span><span>Más</span></button>`;
   $('#breadcrumb').textContent=`${PROFILE_NAMES[state.profile]} / ${navs.find(n=>n[0]===state.view)[1]} ⌄`;
   render();persist().catch(saveError);window.scrollTo({top:0,behavior:'instant'});
 }
@@ -148,10 +153,10 @@ function goalPanel(){const g=dataset().goal,pct=Math.min(100,Math.round(g.saved/
 function recent(){const rows=[...currentRows()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);return `<section class="panel"><div class="panel-title"><h2>Los últimos movimientos</h2><button class="text-button" data-view="transactions">Ver todos ↗</button></div><ul class="transaction-list">${rows.map(r=>`<li class="transaction-row"><span class="transaction-icon ${r.type==='ingreso'?'income':''}">${icon(r.type==='ingreso'?'up':'wallet')}</span><div><b>${escape(r.description)}</b><small>${escape(r.category)} · ${r.date.slice(8)}/${r.date.slice(5,7)}</small></div><strong class="${r.type==='ingreso'?'income':''}">${r.type==='ingreso'?'+':'−'}${money(r.amount)}</strong></li>`).join('')||'<li class="empty">Todavía no hay movimientos. Añade el primero.</li>'}</ul></section>`;}
 function overview(){
   const c=config[state.profile],select=monthsSelect(),demo=dataset().rows.some(r=>r.source==='Datos de ejemplo');
-  return header(c.title,c.subtitle,select,state.profile==='personal'?(getAccount()?`Hola, ${escape(getAccount().name)} ☀`:'TU ESPACIO PERSONAL'):c.hello)+entitySelector()+
+  return header(c.title,c.subtitle,select,state.profile==='personal'?(getAccount()?`Hola, ${escape(getAccount().name)} ☀`:'TU ESPACIO PERSONAL'):c.hello)+entitySelector()+stats()+
   `<div class="quick-actions"><button class="button primary small" data-action="add-income">+ Añadir ingreso</button><button class="button secondary small" data-action="add-expense">+ Añadir gasto</button><button class="button secondary small" data-action="settings">Configurar mes</button><button class="text-button" data-action="import">Importar CSV ↗</button>${dataset().demoArchive?'<button class="text-button" data-action="restore-demo">Restaurar ejemplos</button>':''}</div>`+
   (demo?`<section class="welcome-banner"><div><span class="banner-spark">✧</span><div><h2>Este espacio incluye datos de ejemplo.</h2><p>Empieza con tus datos o edita los registros para ver cómo cambia tu resumen.</p></div></div><button class="button" data-action="own-data">Usar mis datos →</button></section>`:'')+
-  stats()+`<div class="dashboard-grid">${chart()}${goalPanel()}</div>`+
+  `<div class="dashboard-grid">${chart()}${goalPanel()}</div>`+
   (state.profile!=='personal'?`<div class="analysis-teaser panel"><div><h2>¿Cuánto necesitas vender para cubrir tus costes?</h2><p>Abre tu estado de resultados, clasifica los costes y explora el punto de equilibrio.</p></div><button class="button secondary small" data-view="results">Analizar resultados ↗</button></div>`:'')+
   `<div class="lower-grid">${recent()}<section class="panel learning-card"><div class="panel-title"><h2>¿Por dónde se va tu dinero?</h2><small>REVISIÓN DEL MES</small></div><div class="learning-visual"><span class="coin">${dataset().currency}</span><span class="coin">✦</span><span class="coin">${dataset().currency}</span></div><h3>Encuentra señales que merecen atención.</h3><p>Cargos repetidos, aumentos por categoría, comisiones y presupuestos superados.</p><button class="button" data-view="leaks">Revisar posibles fugas →</button></section></div>`;
 }
@@ -251,7 +256,10 @@ document.addEventListener('click',async event=>{try{
   if(b.id==='confirm-own-data'){const d=dataset();d.demoArchive={rows:d.rows.filter(r=>r.source==='Datos de ejemplo'),goal:{...d.goal}};d.rows=d.rows.filter(r=>r.source!=='Datos de ejemplo');d.goal.saved=0;await persist();$('#detail-dialog').close();render();toast('Tu espacio está listo. Añade tu primer ingreso o gasto.');return;}
   if(b.dataset.action==='restore-demo'){modal('<h2>¿Restaurar los ejemplos?</h2><p>Se volverán a añadir los movimientos de ejemplo archivados. Tus registros propios y el progreso actual del objetivo se conservarán.</p><button class="button secondary" id="confirm-restore-demo">Restaurar ejemplos</button>');return;}
   if(b.id==='confirm-restore-demo'){const d=dataset();if(d.demoArchive){const ids=new Set(d.rows.map(r=>r.id));d.rows.push(...d.demoArchive.rows.filter(r=>!ids.has(r.id)));delete d.demoArchive;await persist();}$('#detail-dialog').close();render();toast('Ejemplos restaurados.');return;}
-  if(b.dataset.view){route(state.profile,b.dataset.view);return;}
+  if(b.dataset.action==='navigation')return moreNavigation();
+  if(b.dataset.action==='switch-profile'){$('#detail-dialog').close();showProfiles();return;}
+  if(b.dataset.action==='website'){$('#detail-dialog').close();location.hash='';return;}
+  if(b.dataset.view){$('#detail-dialog').close();route(state.profile,b.dataset.view);return;}
   if(b.dataset.chart){state.chart=b.dataset.chart;render();return;}
   if(b.dataset.filter){state.filter=b.dataset.filter;render();return;}
   if(b.hasAttribute('data-entity')){state.entity=Number(b.dataset.entity);state.month=dataset().lastMonth||state.month;await persist();render();return;}
@@ -299,6 +307,7 @@ document.addEventListener('change',async event=>{if(event.target.closest('#plann
 async function toggleTheme(){if(saving)return;state.theme=state.theme==='dark'?'light':'dark';document.documentElement.classList.toggle('dark',state.theme==='dark');try{await persist();}catch(error){saveError(error);}}
 $('#theme-toggle').onclick=toggleTheme;$('#mobile-theme').onclick=toggleTheme;document.documentElement.classList.toggle('dark',state.theme==='dark');
 $('#profile-switch').onclick=showProfiles;$('#breadcrumb').onclick=showProfiles;
+$('.skip').onclick=event=>{event.preventDefault();const target=$('#workspace').hidden?$('#main'):$('#app-content');target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start'});};
 $('#demo-button').onclick=()=>route('personal');$('#landing-button').onclick=()=>location.hash='';$('#home-link').onclick=()=>location.hash='';
 $('#help-button').onclick=()=>modal('<span class="overline">TU ESPACIO, A LA VISTA</span><h2>Tus números, con más control.</h2><p>Desde Resumen puedes añadir ingresos y gastos o ajustar el disponible. La tasa se calcula desde los movimientos, y puedes fijar tu meta de ahorro en Configurar mes. En Movimientos puedes editar los registros.</p><p>Resultados añade el estado de gestión y el punto de equilibrio para empresas y profesionales. Fugas revisa patrones y presupuestos con datos verificables.</p><p>Tus cambios se guardan en este navegador y dominio. No se sincronizan con otros dispositivos ni se trasladan automáticamente entre el dominio Sites y sysora.io. Usa Mis datos y respaldos para llevar el espacio completo, o CSV para trasladar solo movimientos.</p><p>No hay conexión bancaria ni cotizaciones en vivo. Usa el nombre del espacio en la barra superior para cambiar de perfil.</p><button class="button secondary" id="modal-home">Volver a la web →</button>');
 document.addEventListener('click',e=>{if(e.target.closest('#modal-home')){$('#detail-dialog').close();location.hash='';}});
