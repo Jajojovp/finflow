@@ -6,7 +6,7 @@ Fecha: 3 de noviembre de 2026. Base: `finflow-integrated`, web 2.6 y app 1.3.
 
 Aplicar el sistema Apple de OpenDesign conservando la identidad FinFlow. Se consultaron los archivos locales `design-systems/apple/DESIGN.md` y `skills/redesign-skill/SKILL.md` del repositorio https://github.com/nexu-io/open-design, y las Human Interface Guidelines de Apple: https://developer.apple.com/design/human-interface-guidelines/.
 
-Se emplean sus recursos de diseño directamente. El CLI de la copia local de OpenDesign no tiene compilado `apps/daemon/dist/cli.js`; no se afirma haber generado un proyecto en su Studio.
+Se emplean sus recursos de diseño directamente, desde la revisión local `53231d4`. El CLI de la copia local de OpenDesign no tiene compilado `apps/daemon/dist/cli.js`; no se afirma haber generado un proyecto en su Studio.
 
 ## Acciones disponibles
 
@@ -55,6 +55,7 @@ Tipografía de sistema: SF Pro en Apple mediante `-apple-system`, Segoe UI en Wi
 - ESLint: cero errores; cuatro advertencias existentes en `CsvUploader.jsx` y `FinancialIntelligence.jsx`.
 - TypeScript de la app: aprobado sin errores.
 - Exportación Expo para web aprobada, 1250 módulos. Se abrió la exportación de producción en Chromium, se completó el perfil con ejemplos y se navegó desde Resumen a Planificar.
+- Exportación final Expo para las tres plataformas aprobada: web, iOS (1777 módulos, Hermes) y Android (1775 módulos, Hermes), en `outputs/apple-mobile/`. Son paquetes de recursos de la app, no instaladores firmados.
 - Chromium: 92 combinaciones de sección, perfil y ancho, incluyendo 320, 390, 768 y 1440 px; sin desbordamiento del documento ni errores JavaScript. La tabla se transforma en registros adaptados a móvil y conserva fecha, clasificación, categoría, importe, fuente, edición y archivo.
 - Flujos: navegación móvil con cinco destinos; Más → Fugas, configuración y exportación de respaldo; creación, búsqueda y edición de un ingreso con persistencia después de recargar; modo claro/oscuro y conservación del azul; navegación por teclado con Saltar al contenido.
 
