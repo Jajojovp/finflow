@@ -61,4 +61,4 @@ Tipografía de sistema: SF Pro en Apple mediante `-apple-system`, Segoe UI en Wi
 
 Ejecución reproducible: iniciar Vite y ejecutar `python scripts/check-apple-ui.py --url http://127.0.0.1:5180`. Las capturas y `verification.json` se guardan en `qa/apple/` (artefactos locales excluidos de Git).
 
-Esta entrega modifica el código local. No se ha desplegado al dominio público ni generado un APK/IPA nuevo. La exportación web y la comprobación de tipos no sustituyen una prueba en Android o iPhone físico.
+La web 2.7 ya se ha desplegado al dominio público y comprobado en escritorio y móvil. El APK Android 1.4 se ha compilado y firmado con el certificado anterior; su contenido, paquete, versión y alineamiento nativo se han verificado. El catálogo y la prueba de descarga completa se describen en [Distribución](DISTRIBUTION.md). La exportación web y la comprobación de tipos no sustituyen una prueba en Android o iPhone físico. No se ha generado un IPA firmado.

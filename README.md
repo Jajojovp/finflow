@@ -1,12 +1,12 @@
-# Versión integrada · 2.6.0 · Crecimiento
+# FinFlow · 2.7.0 · Diseño Apple
 
-Esta evolución parte del historial original de **Jajojovp/finflow** y conserva su motor financiero. Mantiene el diseño claro, la navegación y los tres perfiles de la aplicación publicada en [finflow.sysora.io](https://finflow.sysora.io).
+Esta evolución parte del historial original de **Jajojovp/finflow** y conserva su motor financiero y sus tres perfiles. Web y app adoptan el sistema Apple de OpenDesign manteniendo los colores FinFlow, con mejor lectura, resumen más claro y navegación móvil simplificada. Consulta [la revisión de uso y las comprobaciones](docs/APPLE-REDESIGN.md). La web canónica es [finflow.sysora.io](https://finflow.sysora.io).
 
 Web y app admiten 176 monedas ISO 4217, con búsqueda por nombre o código: CLP, ARS, USD y CAD aparecen primero. La elección se guarda por espacio o cliente y se aplica a importes, análisis y metas. Cambiar la moneda no convierte las cifras mediante un tipo de cambio. Consulta [las monedas y su precisión](docs/CURRENCIES.md).
 
 **[Crecimiento](docs/CRECIMIENTO.md)** amplía la base de datos protegidos con recurrentes, deudas y abonos, patrimonio fechado, presupuestos por mes, agenda de cobros/pagos y caja de 13 semanas. Asesor incorpora portafolio por moneda, informes individuales y alertas locales. Web y Expo comparten reglas y formularios; vincular pagos existentes no duplica movimientos. [Implementación, comprobaciones y límites](docs/GROWTH-IMPLEMENTATION.md).
 
-La entrega conjunta corresponde a web 2.6.0 y Android 1.3.0 (código 5), sin subidas de fases intermedias. El [catálogo de descargas](https://finflow.sysora.io/descargar/) muestra el estado efectivo de distribución y la huella del APK. El Site privado conserva la fase anterior: la conexión actual devuelve `project_not_found`; no se cambia su identidad ni audiencia.
+La actualización corresponde a web 2.7.0 y Android 1.4.0 (código 6). El [catálogo de descargas](https://finflow.sysora.io/descargar/) muestra el estado efectivo de distribución y la huella del APK. iPhone dispone de la web instalable; la distribución nativa sigue pendiente de la cuenta y firma de Apple. El Site privado conserva la fase anterior: la conexión actual devuelve `project_not_found`; no se cambia su identidad ni audiencia.
 
 En **Empresa o Asesor → Resultados** se pueden consultar los servicios originales de indicadores, flujo de caja, pronósticos, anomalías, comparaciones, covenants, variaciones y propuestas, alimentados por los movimientos de cada entidad. El balance, presupuesto de ventas y límites se editan en ese mismo panel. La evidencia y los supuestos se pueden exportar.
 

@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.7.0] - 2026-11-03
 
 ### Changed
 
@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - La web móvil agrupa la navegación en cinco destinos y mantiene análisis, aprendizaje, configuración y respaldos en Más.
 - Los movimientos se presentan como filas adaptadas a móvil con importe y acciones visibles, sin desplazar una tabla horizontalmente.
 - La app destaca el saldo, compacta el contexto de moneda y ofrece acceso directo a planificación.
+- Android 1.4.0, código 6, mantiene la firma existente para permitir actualizar la instalación anterior.
 
 ### Fixed
 

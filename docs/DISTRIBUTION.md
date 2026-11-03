@@ -2,6 +2,14 @@
 
 La página pública es `/descargar/`, enlazada desde la web y la barra lateral de la aplicación. Mantiene el diseño claro y GSAP. Un instalador solo aparece como descargable cuando el catálogo declara una publicación completa; Android exige URL del mismo dominio o del dominio canónico `finflow.sysora.io`, versión, tamaño y huellas SHA-256 del archivo y su certificado. El Site puede enlazar ese mismo archivo canónico sin duplicar el binario.
 
+## Diseño Apple · Android 1.4.0
+
+Instalador release verificado: versión 1.4.0, código 6, paquete `io.sysora.finflow`, ARM64 y Android 7 o posterior. Contiene el sistema visual Apple de OpenDesign, conserva los colores y el almacenamiento anteriores y mantiene el certificado de firma existente para permitir actualizar la instalación.
+
+Procedencia `faa85bc84afe13ad1cdfe09fd7bb800095203147`; 45.771.461 bytes; SHA-256 `61c2dee45e7d15ba3eafb16307e1a31fd1ec66bf04b28ef929632c48cdae5b92`. El certificado sigue siendo `4420a145b7a3ecb0b505980eb85b400e452b4cb7e37885ad3590d91a96ff1d66`. Firma v2 verificada; aplicación no depurable; alineamiento ZIP y 26 bibliotecas ELF a 16 KB comprobados.
+
+El catálogo actualizado usa `/downloads/finflow-1.4.0.apk`; las rutas anteriores redirigen a esta versión. La comprobación pública se registra en `outputs/apple-release/public-verification.json`, después de descargar el archivo completo y compararlo con el recibo firmado. La ausencia de esa comprobación no se interpreta como publicación validada. No hay teléfonos Android conectados para comprobar instalación/apertura. La distribución nativa iOS sigue pendiente de la cuenta y firma Apple; la web instalable se actualiza junto con la web 2.7.
+
 ## Android sin cuenta Expo
 
 La compilación local utiliza Node 24, OpenJDK 17, Android SDK 37.0, Build Tools 37.0.0, NDK 27.1.12297006 y CMake 3.22.1. Google cambió las herramientas de línea de comandos en octubre de 2026: el Android CLI actual usa rutas de paquete como `platforms/android-37.0`. La licencia del SDK se acepta únicamente después de la autorización de su titular.
