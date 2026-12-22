@@ -7,6 +7,7 @@ import Landing from './pages/Landing';
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Analysis = lazy(() => import('./pages/Analysis'));
 const Forecast = lazy(() => import('./pages/Forecast'));
+const Operations = lazy(() => import('./pages/Operations'));
 const Settings = lazy(() => import('./pages/Settings'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -58,6 +59,7 @@ export default function App() {
                 </ErrorBoundary>
               }
             />
+            <Route path="/operations" element={<ErrorBoundary><Operations /></ErrorBoundary>} />
             <Route
               path="/settings"
               element={

@@ -41,6 +41,7 @@
  */
 
 import MathUtils from '../core/MathUtils';
+import { continuous } from '../core/WorkspaceData';
 
 const MIN_POINTS = 5;
 
@@ -86,7 +87,7 @@ export const ForecastingService = {
 
     const data = (series || []).filter((d) => d && Number.isFinite(d[metric]));
     const n = data.length;
-    if (n < MIN_POINTS) {
+    if (n < MIN_POINTS || !continuous(data)) {
       return { ...EMPTY_FORECAST };
     }
 

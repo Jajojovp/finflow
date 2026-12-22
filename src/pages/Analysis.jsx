@@ -11,20 +11,22 @@ import { Table } from '../components/ui/Table';
 import EmptyState from '../components/ui/EmptyState';
 import { useIsMobile } from '../hooks/useMediaQuery';
 import { fmt } from '../utils/formatters';
-import { MONTHLY_FINANCIALS, INDUSTRY_BENCHMARKS } from '../data/datasets';
+import { INDUSTRY_BENCHMARKS } from '../data/datasets';
+import { useData } from '../context/DataContext';
 import { AnomalyService } from '../services/financial/AnomalyService';
 import { BenchmarkService } from '../services/financial/BenchmarkService';
 import { VarianceService } from '../services/financial/VarianceService';
 
 export default function Analysis() {
+  const {data,workspace,profile,hasData} = useData();
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [tab, setTab] = useState(0);
   const menuTriggerRef = useRef(null);
 
-  const anomalies = useMemo(() => AnomalyService.detect(MONTHLY_FINANCIALS), []);
-  const benchmarks = useMemo(() => BenchmarkService.compare(MONTHLY_FINANCIALS, INDUSTRY_BENCHMARKS), []);
-  const variances = useMemo(() => VarianceService.monthly(MONTHLY_FINANCIALS), []);
+  const anomalies = useMemo(() => AnomalyService.detect(data), [data]);
+  const benchmarks = useMemo(() => BenchmarkService.compare(data, workspace==='demo' ? INDUSTRY_BENCHMARKS : {}), [data,workspace]);
+  const variances = useMemo(() => VarianceService.monthly(data), [data]);
 
   const anomalyCount = anomalies.filter((a) => a.severity !== 'info').length;
 
@@ -42,12 +44,13 @@ export default function Analysis() {
       <div className="flex-1 min-w-0 flex flex-col">
         <Navbar onMenuClick={() => setSidebarOpen(true)} menuTriggerRef={menuTriggerRef} />
         <PageContainer
-          title="Financial analysis"
+          title={'Financial analysis · '+profile.name}
           description="Anomalies, benchmark gaps and budget variances side by side."
         >
+          {!hasData && <p className="mb-4 text-text-muted">Sin datos financieros. Importa un CSV o conecta el servidor desde Operations.</p>}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <MetricCard label="Anomalies flagged" value={anomalyCount} format="number" icon={AlertTriangle} tone={anomalyCount > 0 ? 'danger' : 'success'} />
-            <MetricCard label="Benchmark gaps" value={benchmarks.filter((b) => b.gap !== 0).length} format="number" icon={Gauge} tone="warning" />
+            <MetricCard label="Benchmark gaps" value={benchmarks.filter((b) => b.gap != null && b.gap !== 0).length} format="number" icon={Gauge} tone="warning" />
             <MetricCard label="Variance lines" value={variances.length} format="number" icon={Activity} tone="primary" />
           </div>
 

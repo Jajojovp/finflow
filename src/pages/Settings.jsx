@@ -4,16 +4,16 @@ import Sidebar from '../components/layout/Sidebar';
 import Navbar from '../components/layout/Navbar';
 import PageContainer from '../components/layout/PageContainer';
 import Card, { CardHeader } from '../components/ui/Card';
-import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Badge from '../components/ui/Badge';
 import { useIsMobile } from '../hooks/useMediaQuery';
-import { COMPANY_PROFILE } from '../data/datasets';
+import { useData } from '../context/DataContext';
+import { Link } from 'react-router-dom';
 
 export default function Settings() {
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [profile, setProfile] = useState(COMPANY_PROFILE);
+  const {profile,setProfile}=useData();
   const [notifications, setNotifications] = useState({
     anomalyEmail: true,
     covenantBreaches: true,
@@ -56,7 +56,7 @@ export default function Settings() {
                   <Input
                     label="Currency"
                     value={profile.currency}
-                    onChange={(e) => setProfile((p) => ({ ...p, currency: e.target.value }))}
+                    readOnly
                   />
                   <Input
                     label="Reporting frequency"
@@ -64,18 +64,18 @@ export default function Settings() {
                     onChange={(e) => setProfile((p) => ({ ...p, reportingFrequency: e.target.value }))}
                   />
                 </div>
-                <Button size="sm">Save profile</Button>
+                <p className="text-xs text-text-muted">Perfil de la sesión actual. Moneda fija por espacio; datos persistentes desde Operations.</p>
               </div>
             </Card>
 
             <Card>
-              <CardHeader title="Notifications" subtitle="Choose what reaches your inbox" action={<Bell size={18} className="text-text-muted" />} />
+              <CardHeader title="Notifications" subtitle="Preferencias locales; envío no conectado" action={<Bell size={18} className="text-text-muted" />} />
               <ul className="space-y-3">
                 {[
-                  { key: 'anomalyEmail', label: 'Anomaly alerts', desc: 'Email when metrics deviate beyond thresholds.' },
-                  { key: 'covenantBreaches', label: 'Covenant breaches', desc: 'Immediate alert on covenant violations.' },
-                  { key: 'forecastRisks', label: 'Forecast risks', desc: 'Notify when forecast confidence drops.' },
-                  { key: 'weeklyDigest', label: 'Weekly digest', desc: 'Summary of KPIs, variances and agent actions.' },
+                  { key: 'anomalyEmail', label: 'Anomaly alerts', desc: 'Preferencia local; requiere conectar un proveedor de email.' },
+                  { key: 'covenantBreaches', label: 'Covenant breaches', desc: 'Preferencia local; requiere un servicio de alertas.' },
+                  { key: 'forecastRisks', label: 'Forecast risks', desc: 'Preferencia local; requiere servicio de alertas.' },
+                  { key: 'weeklyDigest', label: 'Weekly digest', desc: 'Preferencia local; resumen programado todavía no conectado.' },
                 ].map((item) => (
                   <li key={item.key} className="flex items-start justify-between gap-4 py-2 border-b border-border/60 last:border-0">
                     <div>
@@ -113,7 +113,7 @@ export default function Settings() {
                 ))}
               </div>
               <div className="mt-4">
-                <Button size="sm" variant="outline">Edit capabilities</Button>
+                <p className="text-xs text-text-muted">Las capacidades de ejecución externa permanecen deshabilitadas en el piloto.</p>
               </div>
             </Card>
 
@@ -126,13 +126,13 @@ export default function Settings() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-text"><Shield size={16} /> Two-factor auth</span>
-                  <Badge tone="success" dot>Enabled</Badge>
+                  <Badge tone="neutral">No configurado</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-text"><Database size={16} /> Data residency</span>
-                  <Badge tone="neutral">US-East</Badge>
+                  <Badge tone="neutral">Servidor propio pendiente</Badge>
                 </div>
-                <Button size="sm" variant="secondary" className="mt-2">Manage integrations</Button>
+                <Link to="/operations" className="text-primary-light underline">Manage integrations</Link>
               </div>
             </Card>
           </div>

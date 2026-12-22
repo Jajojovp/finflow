@@ -12,30 +12,32 @@ import LineChart from '../components/charts/LineChart';
 import MetricCard from '../components/charts/MetricCard';
 import { useIsMobile } from '../hooks/useMediaQuery';
 import { fmt } from '../utils/formatters';
-import { MONTHLY_FINANCIALS, COVENANTS } from '../data/datasets';
+import { COVENANTS } from '../data/datasets';
+import { useData } from '../context/DataContext';
 import { ForecastingService } from '../services/financial/ForecastingService';
 import { CovenantService } from '../services/financial/CovenantService';
 
 export default function Forecast() {
+  const {data,workspace,profile,hasData} = useData();
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [horizon, setHorizon] = useState(6);
   const [tab, setTab] = useState(0);
   const menuTriggerRef = useRef(null);
 
-  const forecast = useMemo(() => ForecastingService.forecast(MONTHLY_FINANCIALS, { horizon }), [horizon]);
+  const forecast = useMemo(() => ForecastingService.forecast(data, { horizon }), [data,horizon]);
   const covenantStatus = useMemo(
-    () => CovenantService.evaluate(MONTHLY_FINANCIALS[MONTHLY_FINANCIALS.length - 1], COVENANTS),
-    [],
+    () => CovenantService.evaluate(data[data.length - 1], workspace==='demo' ? COVENANTS : []),
+    [data,workspace],
   );
 
   const combined = useMemo(() => {
-    const actuals = MONTHLY_FINANCIALS.map((d) => ({ label: d.month.slice(5), actual: d.revenue, forecast: null, upper: null, lower: null }));
+    const actuals = data.map((d) => ({ label: d.month.slice(5), actual: d.revenue, forecast: null, upper: null, lower: null }));
     const future = forecast.points.map((p) => ({ label: p.month.slice(5), actual: null, forecast: p.value, upper: p.upper, lower: p.lower }));
     return [...actuals, ...future];
-  }, [forecast]);
+  }, [forecast,data]);
 
-  const band = `${fmt.compact(forecast.points[0]?.lower)} – ${fmt.compact(forecast.points[0]?.upper)}`;
+  const band = !forecast.points.length ? 'Sin datos suficientes' : `${fmt.compact(forecast.points[0]?.lower)} – ${fmt.compact(forecast.points[0]?.upper)}`;
 
   const handleSidebarClose = useCallback(() => {
     setSidebarOpen(false);
@@ -51,7 +53,7 @@ export default function Forecast() {
       <div className="flex-1 min-w-0 flex flex-col">
         <Navbar onMenuClick={() => setSidebarOpen(true)} menuTriggerRef={menuTriggerRef} />
         <PageContainer
-          title="Forecasting"
+          title={'Forecasting · '+profile.name}
           description="Project revenue with confidence intervals and monitor covenants."
           actions={
             <div className="flex items-center gap-2">
@@ -63,8 +65,9 @@ export default function Forecast() {
             </div>
           }
         >
+          {!hasData && <p className="mb-4 text-text-muted">Sin datos financieros. Importa un CSV o conecta el servidor desde Operations.</p>}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-            <MetricCard label="Forecast (next period)" value={forecast.points[0]?.value} icon={TrendingUp} tone="primary" delta={forecast.expectedGrowth} />
+            <MetricCard label="Forecast (next period)" currency={profile.currency} value={forecast.points[0]?.value} icon={TrendingUp} tone="primary" delta={forecast.points.length ? forecast.expectedGrowth : null} />
             <MetricCard label="Confidence band" value={band} format="custom" icon={Sigma} tone="accent" />
             <MetricCard label="Covenants breached" value={covenantStatus.breaches.length} format="number" icon={Calendar} tone={covenantStatus.breaches.length > 0 ? 'danger' : 'success'} />
           </div>

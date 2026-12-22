@@ -9,7 +9,7 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  server: { port: 3001 },
+  server: { port: 3001, proxy: { '/api/finflow/v1': 'http://127.0.0.1:3010' } },
   build: {
     target: 'es2020',
     rollupOptions: {

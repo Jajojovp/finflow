@@ -144,14 +144,14 @@ export const KPICalculator = {
     const monthlyBurn = MathUtils.mean(data.slice(-6).map((d) => d.expenses - d.revenue));
     /**
      * §7.4 Runway en meses (1 decimal).
-     * - Negativo o zero burn: retorna Infinity (empresa rentable — no hay preocupación de runway).
+     * - Negativo o cero burn: retorna Infinity (empresa rentable — no hay preocupación de runway).
      * - Burn positivo: cash / |burn|.
      * - null si falta cash o burn no es calculable.
      * La UI debe interpretar Infinity como "Profitable — no runway concern".
      */
-    const runwayMonths = monthlyBurn < 0 && Number.isFinite(cashPosition)
-      ? MathUtils.round(cashPosition / Math.abs(monthlyBurn), 1)
-      : monthlyBurn >= 0 && cashPosition != null
+    const runwayMonths = monthlyBurn > 0 && Number.isFinite(cashPosition)
+      ? MathUtils.round(Math.max(0, cashPosition) / monthlyBurn, 1)
+      : monthlyBurn <= 0 && cashPosition != null
         ? Infinity
         : null;
 

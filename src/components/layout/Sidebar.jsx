@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: Activity },
   { to: '/analysis', label: 'Analysis', icon: BarChart2 },
   { to: '/forecast', label: 'Forecast', icon: TrendingUp },
+  { to: '/operations', label: 'Operations', icon: Activity },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 

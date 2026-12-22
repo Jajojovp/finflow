@@ -1,0 +1,26 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createIntegrationServer} from './integration.mjs';
+test('Business OS contractual JSON, CORS, missing indicators, separate read-only access',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'ff-business-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const admin='test-admin-business-123456789',sys='test-sysora-read-123456789',terr='test-terrennova-read-123456789';
+ const server=createIntegrationServer({adminToken:admin,sysoraReadToken:sys,terrennovaReadToken:terr,storeFile:join(dir,'db.json')});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>server.close());
+ const base='http://127.0.0.1:'+server.address().port+'/api/finflow/v1/';
+ const call=(path,token,method='GET',body,origin='https://finflow.sysora.io')=>fetch(base+path,{method,headers:{authorization:'Bearer '+token,'content-type':'application/json',origin},...(body?{body:JSON.stringify(body)}:{})});
+ const path='business/sysora/2026-12';
+ let r=await call(path,sys,'OPTIONS');assert.equal(r.status,204);assert.equal(r.headers.get('access-control-allow-origin'),'https://finflow.sysora.io');
+ assert.equal((await call(path,terr)).status,401);assert.equal((await call(path,admin)).status,401);assert.equal((await call(path,sys,'GET',undefined,'https://example.com')).status,403);assert.equal((await call(path,sys)).status,404);
+ const row={month:'2026-12',revenue:0,expenses:25000,cash:75000};
+ assert.equal((await call('workspaces/sysora/financials',admin,'PUT',{currency:'CLP',rows:[row]})).status,200);
+ assert.equal((await call(path,sys)).status,422);
+ assert.equal((await call('workspaces/sysora/financials',admin,'PUT',{currency:'CLP',rows:[{...row,capacityUsed:101,overdue:0,adSpend:0}]})).status,400);
+ assert.equal((await call('workspaces/sysora/financials',admin,'PUT',{currency:'CLP',rows:[{...row,capacityUsed:0,overdue:0,adSpend:0}]})).status,200);
+ r=await call(path,sys);assert.equal(r.status,200);assert.deepEqual(await r.json(),{ingresos:0,gastos:25000,capacidad:0,publicidad:0,vencido:0,moneda:'CLP',periodo:'2026-12'});
+ assert.equal((await call('business/terrennova/2026-12',terr)).status,404);
+ assert.equal((await call('workspaces/sysora',sys)).status,401);
+ assert.equal((await call('workspaces/sysora/financials',sys,'PUT',{currency:'CLP',rows:[row]})).status,401);
+});

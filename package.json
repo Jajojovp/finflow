@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "start:integration": "node server/integration.mjs",
+    "test:integration": "node --test server/*.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.0",

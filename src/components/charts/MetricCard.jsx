@@ -37,6 +37,7 @@ export default function MetricCard({
   label,
   value,
   unit,
+  currency = 'USD',
   format = 'currency',
   delta,
   deltaUnit = 'pct',
@@ -46,7 +47,7 @@ export default function MetricCard({
   tone = 'neutral',
   loading = false,
 }) {
-  const formatted = loading ? '—' : formatValue(value, format, unit);
+  const formatted = loading ? '—' : formatValue(value, format, unit, currency);
   const deltaDirection = delta == null ? 'flat' : delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
   const DeltaIcon = deltaDirection === 'up' ? TrendingUp : deltaDirection === 'down' ? TrendingDown : Minus;
   const deltaTone =
@@ -103,11 +104,12 @@ function formatDelta(delta, deltaUnit) {
   }
 }
 
-function formatValue(value, format, unit) {
+function formatValue(value, format, unit, currency) {
+  if (format === 'months' && value === Infinity) return 'Sin quema neta';
   if (value == null || (typeof value === 'number' && !isFinite(value))) return '—';
   switch (format) {
     case 'currency':
-      return fmt.currency(value);
+      return fmt.currency(value, {currency});
     case 'percent':
       return fmt.percent(value);
     case 'compact':
